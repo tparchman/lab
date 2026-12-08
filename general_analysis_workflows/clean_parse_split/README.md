@@ -17,6 +17,12 @@ This markdown will walk through the entire process of going from raw sequence da
     wget https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-x86_64.sh -O ~/miniconda3/miniconda.sh
     ```
 
+    Make your miniconda directory
+
+    ```sh
+    mkdir ~/miniconda3
+    ```
+
     Install:
     ```sh
     bash ~/miniconda3/miniconda.sh -b -u -p ~/miniconda3

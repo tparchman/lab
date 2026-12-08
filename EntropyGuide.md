@@ -40,6 +40,25 @@ cd PATH/entropy
 cp KRLA.01.30.2.15.a70.i40.recode.vcf ./
 ```
 
+The stuff below is old and incorrect....
+
+The first script `vcf2mpgl_universal.pl` does the vcf -> mpgl conversion and produces the header that will look something like:
+
+```
+1652 9284
+discarded ind line
+```
+
+In this case, we would expect our VCF to have 1652 individual samples and 9284 loci (could easily check this from your filtering log). To build the mpgl file that is fed to the entropy run simply run:
+
+```sh
+cat header_mpgl*.txt variants.mpgl > entropy_in.mpgl
+```
+
+Where `entropy_in.mpgl` is the file that entropy runs on.
+
+The second script 
+
 This first script would produce a file named `KRLA.01.30.2.15.a70.i40.recode.mpgl` <br>
 These scripts can be found on ponderosa in `/mnt/parchman_lab/tfaske/denovo/src/perl_scripts/`
 
@@ -53,7 +72,7 @@ perl PATH/vcf2mpgl_universal.pl KRLA.01.30.2.15.a70.i40.recode.vcf
 perl PATH/gl2genest_universal.pl KRLA.01.30.2.15.a70.i40.recode.mpgl mean
 ```
 
-Do the following in R:
+Do the following in R, but look at `elel_filtering.Rmd` for an updated version.
 
 ```r
 library(dplyr)
@@ -127,7 +146,7 @@ writeLDAfile(pca_df, 7)
 writeLDAfile(pca_df, 8)
 ```
 
-Create header for `.mpgl` file
+These steps are not useful...header for the mpgl file is made in earlier steps with perl script.
 
 ```r
 PopID_list <- paste(PopID$Pop, PopID$ID, sep = '_')
