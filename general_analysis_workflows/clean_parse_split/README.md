@@ -305,6 +305,8 @@ The goal here is to generate a visualization of sample plates independent of a b
 
     Updated running parsing script:
 
+    **Should have something here about how barcode sequences MUST be in 2nd column, and sample IDs MUST be in 3rd column**
+
     ```sh
     nohup ~/me/tapioca/scripts/parse_barcodes.pl \
         elel26_barcodes.csv elel26_orig_clean_reads.fastq VH00347 \
