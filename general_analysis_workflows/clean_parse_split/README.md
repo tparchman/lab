@@ -305,13 +305,21 @@ The goal here is to generate a visualization of sample plates independent of a b
 
     Updated running parsing script:
 
-    **Should have something here about how barcode sequences MUST be in 2nd column, and sample IDs MUST be in 3rd column**
+    **Should have something here about how barcode sequences MUST be in 2nd column, and sample IDs MUST be in 3rd column** 
 
     ```sh
     nohup ~/me/tapioca/scripts/parse_barcodes.pl \
         elel26_barcodes.csv elel26_orig_clean_reads.fastq VH00347 \
         > elel26_orig.parsing.log 2>&1 < /dev/null &
     ```
+
+    The progress of a parsing job can be checked with
+
+    ```sh
+    tail -n 20 <PARSED_FILE> | grep ' -- ' | tail -n 1
+    ```
+
+    This can be compared to the number of clean reads in `*contamsummary.txt`
 
     Running fastq splitting:
 
